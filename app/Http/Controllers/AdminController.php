@@ -86,8 +86,7 @@ class AdminController extends Controller
             'font_size_min' => 'required|integer|min:1',
             'font_size_max' => 'required|integer|min:1',
             'auto_delete_minutes' => 'required|integer|min:1',
-            'speed_min' => 'required|integer|min:5|max:60',
-            'speed_max' => 'required|integer|min:5|max:60|gte:speed_min',
+            'speed_duration' => 'required|integer|min:5|max:120',
             'custom_font' => 'nullable|file|mimes:ttf,woff,woff2,otf|max:10240',
         ]);
 
@@ -100,8 +99,7 @@ class AdminController extends Controller
         $setting->font_size_min = $request->font_size_min;
         $setting->font_size_max = $request->font_size_max;
         $setting->auto_delete_minutes = $request->auto_delete_minutes;
-        $setting->speed_min = $request->speed_min;
-        $setting->speed_max = $request->speed_max;
+        $setting->speed_duration = $request->speed_duration;
 
         if ($request->has('clear_custom_font')) {
             $setting->custom_font_path = null;
